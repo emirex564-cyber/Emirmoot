@@ -3,7 +3,7 @@
 **Emir Parla tarafından geliştirilmiştir.**  
 OpenStreetMap tabanlı, ücretsiz ve açık kaynaklı yürüyüş, bisiklet ve açık hava rota planlama / navigasyon uygulaması.
 
-Emirmoot; çevrimdışı haritalar, rota planlama, GPS ile tur kaydı ve GPX içe/dışa aktarma özelliklerini tek bir Android uygulamasında birleştirmeyi hedefler. Proje, özgür yazılım lisansı altında yayımlanan **[wolaang](https://github.com/strYchni0x/wolaang-app)** projesi temel alınarak Emirmoot markası ve Türkçe kullanıcı deneyimi için uyarlanmıştır.
+Emirmoot; çevrimdışı haritalar, rota planlama, GPS ile tur kaydı ve GPX içe/dışa aktarma özelliklerini tek bir Android uygulamasında birleştirir. Proje, özgür yazılım lisansı altında yayımlanan **[wolaang](https://github.com/strYchni0x/wolaang-app)** projesi temel alınarak Emirmoot markası ve Türkçe kullanıcı deneyimi için uyarlanmıştır.
 
 > **Önemli:** Emirmoot, Komoot ile bağlantılı değildir ve Komoot'un markasını, özel tasarımını veya kapalı kaynak kodunu kullanmaz. Benzer kullanım alanına yönelik bağımsız bir açık kaynak alternatifidir.
 
@@ -13,16 +13,30 @@ Emirmoot; çevrimdışı haritalar, rota planlama, GPS ile tur kaydı ve GPX iç
 - GPS ile mevcut konumu gösterme ve haritayı hareket yönüne göre döndürme
 - Yürüyüş ve bisiklet rotası planlama
 - Harita üzerinde başlangıç, ara nokta ve varış noktaları belirleme
-- BRouter ile çevrimdışı rota hesaplama
+- BRouter ile çevrimdışı rota hesaplama (rota verisi bölge bazında indirilir)
 - GPS ile arka planda tur kaydı ve canlı tur istatistikleri
 - Kayıtlı turları harita üzerinde görüntüleme
-- Mesafe, süre, ortalama hız, yükselti kazanımı ve yükseklik profili
+- Mesafe, süre, ortalama hız, yükselti kazanımı ve etkileşimli yükseklik profili
 - GPX dosyalarını içe aktarma, dışa aktarma ve paylaşma
-- Çevrimdışı harita paketleri ve indirme yönetimi
-- Açık/koyu tema
+- Mapsforge / OpenStreetMap ülke haritalarını çevrimdışı indirme
+- Açık/koyu tema ve harita yazı boyutu ayarı
 - Navigasyon sırasında dönüş, rotadan sapma ve varış titreşimleri
+- Türkçe arayüz ve Türkiye merkezli ilk harita görünümü
 
-Özellikler ve desteklenen harita kaynakları uygulama sürümüne göre değişebilir. Çevrimdışı harita kapsamı için ilgili bölge haritasının önceden indirilmesi gerekir.
+Çevrimdışı ülke haritaları arasında Türkiye, Yunanistan, Bulgaristan, Kıbrıs, Gürcistan, Arnavutluk, Kuzey Makedonya ve Almanya bulunur. Türkiye haritası yaklaşık 586 MB'tır; Wi-Fi üzerinden indirilmesi önerilir. Harita dosyalarının boyutları ve güncelleme tarihleri sunucuya göre değişebilir.
+
+## Geliştirme yol haritası
+
+Emirmoot'un hedefi güçlü bir açık kaynak rota ve keşif platformuna dönüşmektir. Sonraki geliştirme aşamaları:
+
+- Rota keşfet akışı, kategori ve zorluk filtreleri
+- İlgi çekici noktalar (POI), kamp alanları, çeşmeler ve manzara noktaları
+- Sesli adım adım navigasyon
+- Kullanıcı profilleri, favoriler ve rota koleksiyonları
+- İsteğe bağlı bulut yedekleme ve cihazlar arası eşitleme
+- Hava durumu, arazi ve rota güvenliği katmanları
+
+Bu bölüm yol haritasıdır; listelenen özellikler mevcut sürümde tamamlanmış olarak sunulmamaktadır.
 
 ## Ücretsiz ve açık kaynak
 
@@ -36,6 +50,16 @@ Emirmoot ücretsizdir. Uygulama içi ücretli kilit, abonelik veya reklam hedefl
 - BRouter çevrimdışı yönlendirme
 - Room veritabanı
 - OpenStreetMap verileri
+
+## Derleme
+
+Android Studio ile projeyi açabilir veya kök dizinde aşağıdaki komutu çalıştırabilirsiniz:
+
+```bash
+./gradlew assembleDebug
+```
+
+GitHub Actions, her push ve pull request için Debug APK oluşturur. Oluşturulan APK, ilgili Actions çalıştırmasının **Artifacts** bölümünde yayımlanır.
 
 ## Geliştirme ve katkı
 

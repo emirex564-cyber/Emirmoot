@@ -86,7 +86,7 @@ private fun RowScope.Figure(label: String, value: String) {
     }
 }
 
-/** "Yürüyüş · Mo., 19.10.2026 · 08:12–09:40" (end time only when known). */
+/** "Yürüyüş · Pzt., 19.10.2026 · 08:12–09:40" (end time only when known). */
 private fun subtitle(tour: Tour): String {
     val kind = if (tour.type == TourType.BIKE) "Bisiklet" else "Yürüyüş"
     val day = SimpleDateFormat("EE, dd.MM.yyyy", Locale("tr", "TR")).format(Date(tour.startedAt))

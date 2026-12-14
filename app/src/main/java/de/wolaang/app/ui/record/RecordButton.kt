@@ -176,6 +176,6 @@ private fun RecordingTypeDialog(
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Abbrechen") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("İptal") } },
     )
 }

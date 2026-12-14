@@ -49,7 +49,7 @@ fun NavigationCard(
     routeName: String,
     type: TourType,
     progress: NavigationProgress?,
-    // e.g. "Aufzeichnung 3,2 km · 0:45 h" while recording at the same time
+    // e.g. "Kayıt 3,2 km · 0:45 sa" while recording at the same time
     recordingLine: String?,
     onStop: () -> Unit,
     modifier: Modifier = Modifier,

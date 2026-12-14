@@ -358,7 +358,7 @@ private fun ImportDialog(
                     RadioOption("Planlanan rota", target == ImportTarget.PLANNED) { target = ImportTarget.PLANNED }
                     RadioOption("Kaydedilmiş tur", target == ImportTarget.RECORDED) { target = ImportTarget.RECORDED }
                 }
-                Text("Art", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+                Text("Etkinlik türü", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
                 Column(modifier = Modifier.selectableGroup()) {
                     RadioOption("Otomatik algıla", type == null) { type = null }
                     RadioOption("Yürüyüş", type == TourType.HIKE) { type = TourType.HIKE }

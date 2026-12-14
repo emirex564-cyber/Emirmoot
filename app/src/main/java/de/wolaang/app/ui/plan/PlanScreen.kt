@@ -89,7 +89,7 @@ private val TURKEY_CENTER = GeoPoint(39.0, 35.0)
 private val NAME_DATE_FORMAT = SimpleDateFormat("dd.MM.yyyy", Locale("tr", "TR"))
 
 private fun defaultRouteName(type: TourType): String =
-    (if (type == TourType.BIKE) "Bisiklet turu " else "Wanderung ") + NAME_DATE_FORMAT.format(Date())
+    (if (type == TourType.BIKE) "Bisiklet turu " else "Yürüyüş rotası ") + NAME_DATE_FORMAT.format(Date())
 
 /**
  * Route planning: tap the map to add waypoints (start, optional via points, destination).
@@ -398,7 +398,7 @@ fun PlanScreen(onNavigate: () -> Unit) {
                         }
                     }
                     progress != null -> {
-                        Text("Routing-Daten werden geladen… ${(progress * 100).toInt()} %")
+                        Text("Rota verileri indiriliyor… ${(progress * 100).toInt()} %")
                         Spacer(modifier = Modifier.height(4.dp))
                         LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
                     }
@@ -443,7 +443,7 @@ fun PlanScreen(onNavigate: () -> Unit) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(onClick = { showSaveDialog = true }, enabled = !isSaved) {
-                                Text(if (isSaved) "Gespeichert" else "Speichern")
+                                Text(if (isSaved) "Gespeichert" else "Kaydet")
                             }
                             OutlinedButton(onClick = {
                                 val name = editingRoute?.name ?: defaultRouteName(tourType)
@@ -562,7 +562,7 @@ private fun SaveRouteDialog(
                 }
             } else {
                 TextButton(onClick = { onSave(name.trim(), false) }, enabled = name.isNotBlank()) {
-                    Text("Speichern")
+                    Text("Kaydet")
                 }
             }
         },

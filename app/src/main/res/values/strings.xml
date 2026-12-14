@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emirmoot</string>
+    <string name="nav_map">Harita</string>
+    <string name="nav_tours">Turlar</string>
+    <string name="nav_plan">Rota planla</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="start_tracking">Kaydı başlat</string>
+    <string name="stop_tracking">Kaydı durdur</string>
+    <string name="tracking_active">Kayıt devam ediyor</string>
+</resources>

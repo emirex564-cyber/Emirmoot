@@ -23,8 +23,8 @@ jobs:
           java-version: '17'
       - name: Android SDK lisanslarını kabul et ve gerekli paketleri kur
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Gradle önbelleğini ayarla
         uses: gradle/actions/setup-gradle@v4
       - name: Debug APK oluştur

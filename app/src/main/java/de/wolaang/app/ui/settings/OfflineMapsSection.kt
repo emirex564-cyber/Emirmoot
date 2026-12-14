@@ -75,15 +75,15 @@ internal fun OfflineMapsSection(maps: OfflineMaps, settings: AppSettings) {
             settings.setMapSource(MapSource.ONLINE)
         }
         RadioOption(
-            if (installed.isEmpty()) "Çevrimdışı haritalar (erst Region laden)" else "Çevrimdışı haritalar",
+            if (installed.isEmpty()) "Çevrimdışı haritalar (önce ülke haritası indirin)" else "Çevrimdışı haritalar",
             mapSource == MapSource.OFFLINE && installed.isNotEmpty(),
         ) {
             if (installed.isNotEmpty()) settings.setMapSource(MapSource.OFFLINE)
         }
     }
     Text(
-        "Çevrimdışı haritalar werden auf dem Handy gezeichnet und funktionieren ohne Netz. Außerhalb geladener " +
-            "Regionen bleibt die Karte leer.",
+        "Çevrimdışı haritalar telefonda çizilir ve internet olmadan çalışır. İndirilen " +
+            "bölgelerin dışında çevrimiçi harita kullanılır.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -91,7 +91,7 @@ internal fun OfflineMapsSection(maps: OfflineMaps, settings: AppSettings) {
 
     if (installed.isNotEmpty()) {
         Text(
-            "Belegt: ${formatSize(installed.sumOf { it.sizeBytes })}",
+            "Kullanılan alan: ${formatSize(installed.sumOf { it.sizeBytes })}",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -121,7 +121,7 @@ internal fun OfflineMapsSection(maps: OfflineMaps, settings: AppSettings) {
     // Downloads of regions that are not installed yet.
     progress.filterKeys { id -> installed.none { it.region.id == id } }.forEach { (id, p) ->
         val label = OfflineMaps.REGIONS.first { it.id == id }.label
-        Text("$label wird geladen … ${(p * 100).toInt()} %", style = MaterialTheme.typography.bodyMedium)
+        Text("$label indiriliyor… ${(p * 100).toInt()} %", style = MaterialTheme.typography.bodyMedium)
         LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
     }
 
@@ -148,13 +148,13 @@ internal fun OfflineMapsSection(maps: OfflineMaps, settings: AppSettings) {
                             }
                             statusText = when (found) {
                                 0 -> "Tüm haritalar güncel."
-                                1 -> "1 Update verfügbar."
-                                else -> "$found Updates verfügbar."
+                                1 -> "1 güncelleme mevcut."
+                                else -> "$found güncelleme mevcut."
                             }
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
-                            statusText = "Prüfen fehlgeschlagen: ${e.message ?: e}"
+                            statusText = "Kontrol başarısız: ${e.message ?: e}"
                         } finally {
                             checking = false
                         }
@@ -181,8 +181,8 @@ internal fun OfflineMapsSection(maps: OfflineMaps, settings: AppSettings) {
                         .selectableGroup(),
                 ) {
                     Text(
-                        "Karten von download.mapsforge.org (OpenStreetMap-Daten). Ein Bundesland ist " +
-                            "etwa 15–600 MB groß, am besten im WLAN laden.",
+                        "download.mapsforge.org üzerinden OpenStreetMap ülke haritaları. Türkiye haritası yaklaşık " +
+                            "586 MB boyutundadır; Wi-Fi üzerinden indirmeniz önerilir.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     available.forEach { region ->
@@ -207,7 +207,7 @@ internal fun OfflineMapsSection(maps: OfflineMaps, settings: AppSettings) {
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
             title = { Text("Haritayı sil?") },
-            text = { Text("${map.region.label} (${formatSize(map.sizeBytes)}) wird gelöscht.") },
+            text = { Text("${map.region.label} (${formatSize(map.sizeBytes)}) silinecek.") },
             confirmButton = {
                 TextButton(onClick = {
                     maps.delete(map.region)

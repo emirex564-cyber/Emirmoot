@@ -154,7 +154,7 @@ internal fun RadioOption(label: String, selected: Boolean, onSelect: () -> Unit)
 
 /**
  * Downloaded BRouter tiles: size, version date, delete, and an explicit update check.
- * Network is only used when the user taps "Güncellemeleri kontrol et" or "Aktualisieren".
+ * Network is only used when the user taps "Güncellemeleri kontrol et" or "Güncelle".
  */
 @Composable
 private fun RoutingRegions(router: OfflineRouter) {
@@ -221,7 +221,7 @@ private fun RoutingRegions(router: OfflineRouter) {
                             refresh()
                         }
                     }
-                }) { Text("Aktualisieren") }
+                }) { Text("Güncelle") }
             }
             IconButton(onClick = { pendingDelete = seg }, enabled = progress[seg.name] == null) {
                 Icon(Icons.Default.Delete, contentDescription = "Bölgeyi sil")
@@ -275,8 +275,8 @@ private fun RoutingRegions(router: OfflineRouter) {
             title = { Text("Bölgeyi sil?") },
             text = {
                 Text(
-                    "${OfflineRouter.describeSegment(seg.name)} (${formatSize(seg.sizeBytes)}) wird gelöscht. " +
-                        "Zum Planen in dieser Gegend muss sie neu geladen werden."
+                    "${OfflineRouter.describeSegment(seg.name)} (${formatSize(seg.sizeBytes)}) silinecek. " +
+                        "Bu bölgede rota planlamak için ilgili verileri yeniden indirmeniz gerekir."
                 )
             },
             confirmButton = {

@@ -314,7 +314,7 @@ private fun FilterRow(
                 trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) },
             )
             DropdownMenu(expanded = yearMenu, onDismissRequest = { yearMenu = false }) {
-                DropdownMenuItem(text = { Text("Alle Yıle") }, onClick = { onYear(null); yearMenu = false })
+                DropdownMenuItem(text = { Text("Tüm yıllar") }, onClick = { onYear(null); yearMenu = false })
                 years.forEach { y ->
                     DropdownMenuItem(text = { Text(y.toString()) }, onClick = { onYear(y); yearMenu = false })
                 }

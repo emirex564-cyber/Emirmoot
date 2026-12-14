@@ -96,7 +96,7 @@ fun ToursScreen(onOpenPlan: () -> Unit, onOpenMap: () -> Unit) {
     val years = remember(tours, planned) {
         (tours.map { yearOf(it.startedAt) } + planned.map { yearOf(it.createdAt) }).distinct().sortedDescending()
     }
-    // Countries present, as (code, German name), sorted by name.
+    // Ülke kodları ve gösterilecek adlar, ada göre sıralı.
     val countries = remember(tours, planned) {
         (tours.flatMap { countryCodes(it.countries) } + planned.flatMap { countryCodes(it.countries) })
             .distinct()
@@ -320,17 +320,19 @@ private fun FilterRow(
                 }
             }
         }
-        Box {
-            FilterChip(
-                selected = country != null,
-                onClick = { countryMenu = true },
-                label = { Text(countries.firstOrNull { it.first == country }?.second ?: "Ülke") },
-                trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) },
-            )
-            DropdownMenu(expanded = countryMenu, onDismissRequest = { countryMenu = false }) {
-                DropdownMenuItem(text = { Text("Tüm ülkeler") }, onClick = { onCountry(null); countryMenu = false })
-                countries.forEach { (code, name) ->
-                    DropdownMenuItem(text = { Text(name) }, onClick = { onCountry(code); countryMenu = false })
+        if (countries.isNotEmpty()) {
+            Box {
+                FilterChip(
+                    selected = country != null,
+                    onClick = { countryMenu = true },
+                    label = { Text(countries.firstOrNull { it.first == country }?.second ?: "Ülke") },
+                    trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) },
+                )
+                DropdownMenu(expanded = countryMenu, onDismissRequest = { countryMenu = false }) {
+                    DropdownMenuItem(text = { Text("Tüm ülkeler") }, onClick = { onCountry(null); countryMenu = false })
+                    countries.forEach { (code, name) ->
+                        DropdownMenuItem(text = { Text(name) }, onClick = { onCountry(code); countryMenu = false })
+                    }
                 }
             }
         }
